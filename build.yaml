@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      hive_generator:
+        generate_for:
+          - lib/models/*.dart
+      json_serializable:
+        generate_for:
+          - lib/models/*.dart
+
+builders:
+  hive_generator:
+    target: ":hive_generator"

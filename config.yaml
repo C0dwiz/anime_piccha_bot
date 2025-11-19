@@ -1,0 +1,19 @@
+# Токен бота из @BotFather
+bot_token: "bot_token"
+
+# Айди админов бота
+admin_ids:
+  - user_id
+
+# Настройки API
+waifu_api_url: "https://api.waifu.pics/sfw/waifu"
+
+# Настройки логирования
+log_errors: true
+
+# Настройки статистики
+enable_stats: true
+
+# Настройки очистки
+cleanup_interval_days: 30
+max_inactivity_days: 365
