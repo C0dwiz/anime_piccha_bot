@@ -31,7 +31,7 @@ class KeyboardUtils {
       inlineKeyboard: [
         [
           InlineKeyboardButton(
-            text: '📊 Статистика',
+            text: '🔗 WebApp',
             webApp: WebAppInfo(url: "localhost:3030"),
           ),
         ],
