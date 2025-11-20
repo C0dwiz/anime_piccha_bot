@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waifu API Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 Waifu API Dashboard</h1>
+            <p>Интерактивная панель для получения милых waifu изображений</p>
+        </div>
+
+        <div class="dashboard">
+            <div class="control-panel">
+                <h2>Управление API</h2>
+                <div class="api-buttons">
+                    <button class="btn btn-waifu" onclick="getWaifu()">
+                        🎨 Получить Waifu
+                    </button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="apiCalls">0</h3>
+                        <p>Вызовов API</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="waifuCount">0</h3>
+                        <p>Waifu получено</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results">
+                <div class="result-section">
+                    <h3>Результат API:</h3>
+                    <div class="json-result" id="apiResult">
+                        {/* Результаты будут отображаться здесь */}
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h3>Изображение Waifu:</h3>
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        Загружаем вашу waifu...
+                    </div>
+                    <div class="waifu-container" id="waifuContainer">
+                        {/* Изображение будет отображаться здесь */}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiCallCount = 0;
+        let waifuCount = 0;
+
+        function updateStats() {
+            document.getElementById('apiCalls').textContent = apiCallCount;
+            document.getElementById('waifuCount').textContent = waifuCount;
+        }
+
+        async function callApi(endpoint) {
+            apiCallCount++;
+            updateStats();
+
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                document.getElementById('apiResult').innerHTML =
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('apiResult').innerHTML =
+                    `<pre style="color: #ff6b6b;">Ошибка: ${error}</pre>`;
+            }
+        }
+
+        async function getWaifu() {
+            apiCallCount++;
+            waifuCount++;
+            updateStats();
+
+            const loading = document.getElementById('loading');
+            const container = document.getElementById('waifuContainer');
+
+            loading.style.display = 'block';
+            container.innerHTML = '';
+
+            try {
+                const response = await fetch('/api/waifu');
+                const data = await response.json();
+
+                document.getElementById('apiResult').innerHTML =
+                    `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+
+                if (data.url) {
+                    container.innerHTML = `
+                        <img src="${data.url}" alt="Waifu" class="waifu-image" 
+                             onload="document.getElementById('loading').style.display='none'">
+                        <p style="margin-top: 15px; color: #666;">✨ Наслаждайтесь вашей waifu!</p>
+                    `;
+                }
+            } catch (error) {
+                loading.style.display = 'none';
+                container.innerHTML = `<p style="color: #ff6b6b;">Ошибка загрузки: ${error}</p>`;
+                document.getElementById('apiResult').innerHTML =
+                    `<pre style="color: #ff6b6b;">Ошибка: ${error}</pre>`;
+            }
+        }
+
+        updateStats();
+        document.getElementById('apiResult').innerHTML =
+            '<p style="color: #666; text-align: center;">Нажмите любую кнопку для начала работы</p>';
+    </script>
+</body>
+
+</html>

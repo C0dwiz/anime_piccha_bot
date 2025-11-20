@@ -26,6 +26,19 @@ class KeyboardUtils {
     );
   }
 
+  static InlineKeyboard createStartKeyboard() {
+    return InlineKeyboard(
+      inlineKeyboard: [
+        [
+          InlineKeyboardButton(
+            text: '📊 Статистика',
+            webApp: WebAppInfo(url: "localhost:3030"),
+          ),
+        ],
+      ],
+    );
+  }
+
   static InlineKeyboard createBroadcastTypeKeyboard() {
     return InlineKeyboard(
       inlineKeyboard: [

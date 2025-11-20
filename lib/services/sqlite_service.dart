@@ -14,7 +14,15 @@ class SqliteService {
     }
 
     try {
-      final dbPath = path.join(Directory.current.path, 'anime_bot.db');
+      await _checkSqliteAvailability();
+
+      final dbPath = path.join(Directory.current.path, 'data', 'anime_bot.db');
+
+      final dbDir = Directory(path.dirname(dbPath));
+      if (!dbDir.existsSync()) {
+        dbDir.createSync(recursive: true);
+      }
+
       _db = sqlite3.open(dbPath);
 
       _db.execute('PRAGMA foreign_keys = ON');
@@ -55,6 +63,26 @@ class SqliteService {
       Logger.info('SQLite database initialized at: $dbPath');
     } catch (e) {
       Logger.error('Failed to initialize SQLite database', e);
+      rethrow;
+    }
+  }
+
+  static Future<void> _checkSqliteAvailability() async {
+    try {
+      final result = await Process.run('which', ['sqlite3']);
+      if (result.exitCode != 0) {
+        throw Exception('SQLite3 not found in system PATH');
+      }
+
+      final libResult = await Process.run('ldconfig', ['-p']);
+      if (libResult.exitCode != 0 ||
+          !(libResult.stdout as String).contains('libsqlite3.so')) {
+        throw Exception('libsqlite3.so not found in system libraries');
+      }
+
+      Logger.info('SQLite check passed');
+    } catch (e) {
+      Logger.error('SQLite availability check failed', e);
       rethrow;
     }
   }

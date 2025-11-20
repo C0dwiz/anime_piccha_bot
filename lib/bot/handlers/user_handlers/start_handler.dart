@@ -1,3 +1,4 @@
+import 'package:anime_piccha_bot/utils/keyboard_utils.dart';
 import 'package:televerse/televerse.dart';
 import '../../../services/storage_service.dart';
 import '../../../models/user_model.dart';
@@ -9,7 +10,8 @@ class StartHandler {
 
     await ctx.reply(
       '🎌 Привет! Я бот для отправки случайных аниме-изображений.\n\n'
-      'Используй команду /pikcha чтобы получить случайное изображение!\n',
+      'Используй команду /pikcha чтобы получить случайное изображение!\nТакже есть веб-версия — откройте её кнопкой ниже.',
+      replyMarkup: KeyboardUtils.createStartKeyboard(),
     );
 
     Logger.info(

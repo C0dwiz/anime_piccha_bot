@@ -2,7 +2,6 @@ import 'package:televerse/televerse.dart';
 import '../config/config.dart';
 import '../services/waifu_api_service.dart';
 
-// Импорт хендлеров
 import 'handlers/user_handlers/start_handler.dart';
 import 'handlers/user_handlers/pikcha_handler.dart';
 import 'handlers/admin_handlers/admin_panel_handler.dart';
@@ -18,8 +17,8 @@ class AnimeBot {
   late final Bot _bot;
   late final BotConfig _config;
   late final WaifuApiService _waifuService;
+  late final KeyboardUtils keyboardUtils;
 
-  // Хендлеры
   late final PikchaHandler _pikchaHandler;
   late final AdminPanelHandler _adminPanelHandler;
   late final StatsHandler _statsHandler;
